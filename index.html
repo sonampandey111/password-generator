@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator — Strong, Secure Passwords</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="pill">Python Tkinter + Interactive Web Tool</div>
+        <h1>Password Generator</h1>
+        <p>
+          Generate cryptographically random passwords, passphrases, and hybrid keys
+          with configurable length and character composition.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="tab active" data-mode="random">Random Characters</button>
+          <button type="button" class="tab" data-mode="passphrase">Passphrase</button>
+          <button type="button" class="tab" data-mode="hybrid">Hybrid</button>
+        </div>
+
+        <div class="output-row">
+          <input
+            id="passwordOutput"
+            type="text"
+            readonly
+            aria-label="Generated password"
+            value="G7!pXq#9vL2@"
+          />
+          <button id="copyBtn" type="button" class="btn-secondary">Copy</button>
+          <button id="regenBtn" type="button" class="btn-primary">Generate</button>
+        </div>
+
+        <div class="strength-row">
+          <div class="strength-bar">
+            <div id="strengthFill" class="strength-fill"></div>
+          </div>
+          <span id="strengthText" class="strength-text">Strong · 78 bits</span>
+        </div>
+
+        <div class="controls">
+          <div class="length-box">
+            <div class="length-header">
+              <label for="lengthRange">Password Length</label>
+              <strong id="lengthValue">12</strong>
+            </div>
+            <input id="lengthRange" type="range" min="4" max="32" value="12" />
+          </div>
+
+          <div id="charOptions" class="checks-grid">
+            <label class="check-item">
+              <input id="optLower" type="checkbox" checked />
+              <span>Lowercase (a-z)</span>
+            </label>
+            <label class="check-item">
+              <input id="optUpper" type="checkbox" checked />
+              <span>Uppercase (A-Z)</span>
+            </label>
+            <label class="check-item">
+              <input id="optNumbers" type="checkbox" checked />
+              <span>Numbers (0-9)</span>
+            </label>
+            <label class="check-item">
+              <input id="optSymbols" type="checkbox" checked />
+              <span>Symbols (!@#$)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="statusMsg" class="status-msg" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer-note">
+        <span>Desktop GUI: <code>python password_generator.py</code> (Tkinter)</span>
+        <a href="https://github.com/sonampandey111/password-generator" target="_blank" rel="noreferrer">
+          View Source on GitHub
+        </a>
+      </footer>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
